@@ -1,0 +1,200 @@
+/* --- COMPLETE style.css FIX --- */
+
+/* Reset & General Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 650px;
+    width: 100%;
+}
+
+/* --- THE FIX FOR THE PROFILE PHOTO --- */
+.profile-card {
+    text-align: center;
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+.profile-img-container {
+    margin: 0 auto 15px auto;
+    /* Explicitly constraint the container */
+    width: 130px; 
+    height: 130px; 
+    overflow: hidden; /* Important! */
+    border-radius: 50%; /* Perfect Circle */
+    border: 4px solid #007bff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    /* Key to keeping the photo correct: */
+    object-fit: cover; 
+    object-position: center; /* Adjusts framing */
+}
+
+h1 { 
+    margin: 10px 0; 
+    color: #1a1a1a; 
+    font-size: 1.8rem;
+}
+
+.contact-info p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.contact-info a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+    color: #007bff;
+}
+
+.icon {
+    color: #007bff;
+    margin-right: 5px;
+    width: 15px; /* Alignment fix */
+    text-align: center;
+}
+
+/* Buttons */
+.social-links {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap; /* Fixes layout on small screens */
+}
+
+.btn {
+    padding: 10px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.linkedin {
+    background-color: #0077b5;
+    color: white;
+}
+
+.contact {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Content Cards */
+.card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+h2 {
+    border-bottom: 2px solid #eef0f2;
+    padding-bottom: 12px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #007bff;
+    font-size: 1.4rem;
+}
+
+.item h3 { 
+    margin: 0; 
+    font-size: 1.15rem; 
+    color: #222; 
+    font-weight: 600;
+}
+
+.item p { 
+    margin: 5px 0; 
+    color: #666; 
+    font-size: 0.95rem;
+}
+
+/* Skills Section */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.skill-tag {
+    background-color: #e7f3ff;
+    color: #007bff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid #cce5ff;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.skill-tag:hover {
+    background-color: #007bff;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Certification Grid */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.cert-item {
+    transition: transform 0.3s ease;
+}
+
+.cert-item:hover {
+    transform: scale(1.03);
+}
+
+.cert-item img {
+    width: 100%;
+    height: 120px; /* Fixed height, will crop slightly if needed */
+    border-radius: 12px;
+    object-fit: cover; /* Important for grid consistency */
+    border: 1px solid #eee;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashanjali Bhujbal | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --accent-blue: #38bdf8;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Glow */
+        .blob {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        /* --- Profile Header --- */
+        .profile-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .img-box {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(45deg, var(--accent-blue), #818cf8);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-dark);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .role {
+            color: var(--accent-blue);
+            font-weight: 300;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .icon-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--glass-border);
+        }
+
+        .icon-link:hover {
+            background: var(--accent-blue);
+            color: var(--bg-dark);
+            transform: translateY(-5px);
+        }
+
+        /* --- Content Cards --- */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: scale(1.01);
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .edu-title {
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .edu-sub {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* --- Skill Pills --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-pill {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        /* --- Cert Grid --- */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .cert-item {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .cert-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%);
+            transition: 0.4s;
+        }
+
+        .cert-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .profile-section { padding: 25px; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob" style="top: -100px; right: -100px;"></div>
+    <div class="blob" style="bottom: -100px; left: -100px;"></div>
+
+    <div class="container">
+        <header class="profile-section">
+            <div class="img-box">
+                <img src="profile.png" alt="Yashanjali" class="profile-img">
+            </div>
+            <h1>Yashanjali Bhujbal</h1>
+            <span class="role">CSE Undergraduate @ CSMSS</span>
+            
+            <div class="contact-links">
+                <a href="mailto:yashanjalibhujbal@gmail.com" class="icon-link"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+918208121256" class="icon-link"><i class="fas fa-phone"></i></a>
+                <a href="https://www.linkedin.com/in/yashanjali-bhujbal-2a0428359" target="_blank" class="icon-link"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                <div class="edu-title">CSMSS College of Engineering</div>
+                <div class="edu-sub">Bachelor of Technology in Computer Science</div>
+            </section>
+
+            <section class="card">
+                <h2><i class="fas fa-layer-group"></i> Tech Stack</h2>
+                <div class="skills-grid">
+                    <div class="skill-pill">HTML/CSS</div>
+                    <div class="skill-pill">C / C++</div>
+                    <div class="skill-pill">Python</div>
+                    <div class="skill-pill">Java</div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2><i class="fas fa-certificate"></i> Certifications</h2>
+                <div class="cert-grid">
+                    <div class="cert-item"><img src="certificate1.jpeg" alt="Cert 1"></div>
+                    <div class="cert-item"><img src="certificate2.jpeg" alt="Cert 2"></div>
+                    <div class="cert-item"><img src="certificate3.jpeg" alt="Cert 3"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
